@@ -11,7 +11,7 @@ public class ApplicationDbContextFactory(IConfiguration configuration) : IDbCont
 
     public DbContext GetContext(string connectionString) => new ApplicationDbContext(BuildOptions(connectionString));
 
-    private static DbContextOptions<ApplicationDbContext> BuildOptions(string? connectionString)
+    private DbContextOptions<ApplicationDbContext> BuildOptions(string? connectionString)
     {
         var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
 
@@ -21,7 +21,7 @@ public class ApplicationDbContextFactory(IConfiguration configuration) : IDbCont
         }
         else
         {
-            optionsBuilder.UseMySQL(connectionString, mySql =>
+            optionsBuilder.UseMySql(connectionString, MySqlServerVersions.Resolve(configuration[MySqlServerVersions.ConfigurationKey]), mySql =>
                 mySql.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.GetName().Name));
         }
 

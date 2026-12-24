@@ -11,12 +11,12 @@ public static class ServiceCollectionExtensions
         /// <summary>
         /// Registers the MySQL <see cref="ApplicationDbContext"/>, an <see cref="IDbContextFactory"/>
         /// and the abstract <see cref="ApplicationDbContextBase"/>. Falls back to EF Core's in-memory
-        /// provider when no connection string is configured. Uses Oracle's <c>MySql.EntityFrameworkCore</c>
-        /// provider (Pomelo has no EF Core 10 build yet).
+        /// provider when no connection string is configured. Uses <c>Microting.EntityFrameworkCore.MySql</c>.
         /// </summary>
         public IServiceCollection AddPicStashlyMySql(IConfiguration configuration)
         {
             string? connectionString = configuration.GetConnectionString("DefaultConnection");
+            MySqlServerVersions.ApplyConfigured(configuration[MySqlServerVersions.ConfigurationKey]);
 
             services.AddDbContext<ApplicationDbContext>(options =>
             {
@@ -26,7 +26,7 @@ public static class ServiceCollectionExtensions
                 }
                 else
                 {
-                    options.UseMySQL(connectionString, mySql =>
+                    options.UseMySql(connectionString, MySqlServerVersions.Resolve(configuration[MySqlServerVersions.ConfigurationKey]), mySql =>
                         mySql.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.GetName().Name));
                 }
             });

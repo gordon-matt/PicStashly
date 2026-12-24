@@ -11,8 +11,8 @@ public class ApplicationDbContextDesignTimeFactory : IDesignTimeDbContextFactory
     public ApplicationDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
-        optionsBuilder.UseMySQL(
-            "Server=localhost;Database=picstashly_design;User=root;Password=design;",
+        optionsBuilder.UseMySql(
+            "Server=localhost;Database=picstashly_design;User=root;Password=design;", MySqlServerVersions.Resolve(),
             mySql => mySql.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.GetName().Name));
         return new ApplicationDbContext(optionsBuilder.Options);
     }
